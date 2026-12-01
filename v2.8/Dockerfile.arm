@@ -7,7 +7,7 @@ RUN git clone -b ${REGISTRY_VERSION} https://github.com/distribution/distributio
   cd /srv/app/src/github.com/docker/distribution && \
   GO111MODULE=off go install ./cmd/...
 
-FROM ghcr.io/dockhippie/alpine:latest-arm@sha256:e9402cdc2d753b43018c5f982da7f11e47bf4cb05fac7ee583a564ab77d9c191
+FROM ghcr.io/dockhippie/alpine:latest-arm@sha256:89afaf7a9546c80cb84a977220f21fc71d0de2f08e0f0f6f5685f8081e804a80
 
 VOLUME ["/var/lib/registry"]
 EXPOSE 5000
