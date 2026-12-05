@@ -4,7 +4,7 @@ RUN git clone -b main https://github.com/distribution/distribution.git /srv/app/
   cd /srv/app/src && \
   GO111MODULE=on go install ./cmd/...
 
-FROM ghcr.io/dockhippie/alpine:latest-arm64@sha256:8de4e21f68ac34d8248b8705f62e6d6c073407468fb94c80c3ec6b652ac83732
+FROM ghcr.io/dockhippie/alpine:latest-arm64@sha256:ffed8e5d62a46c698145f6e70b92d90ec6ab6b639b689d31091bdad64d06e430
 
 VOLUME ["/var/lib/registry"]
 EXPOSE 5000
