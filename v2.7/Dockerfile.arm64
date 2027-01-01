@@ -1,4 +1,4 @@
-FROM ghcr.io/dockhippie/golang:1.27-arm64@sha256:607e14aacf4f1a50d4c90a89b0f4aac3d0d41fc8432925fe32776e6566ae1ae7 AS build
+FROM ghcr.io/dockhippie/golang:1.27-arm64@sha256:df35891f68fdd5ab4a9829e1cd34d11427e6fb023dc9c5bb49b5a2cf3be6ccde AS build
 
 # renovate: datasource=github-tags depName=distribution/distribution
 ENV REGISTRY_VERSION=v2.7.1
@@ -7,7 +7,7 @@ RUN git clone -b ${REGISTRY_VERSION} https://github.com/distribution/distributio
   cd /srv/app/src/github.com/docker/distribution && \
   GO111MODULE=off go install ./cmd/...
 
-FROM ghcr.io/dockhippie/alpine:latest-arm64@sha256:d33921bcfa6cfc1ccae321d00cc725dc6bbdda8950321f506e76809ad0f9fad5
+FROM ghcr.io/dockhippie/alpine:latest-arm64@sha256:29e7d65828895e03fe82c6beb83c68a56a447390f637ff0a26ae5547b401ff52
 
 VOLUME ["/var/lib/registry"]
 EXPOSE 5000

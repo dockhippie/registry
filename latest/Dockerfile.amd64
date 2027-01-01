@@ -1,10 +1,10 @@
-FROM ghcr.io/dockhippie/golang:1.27-amd64@sha256:98ca02818f50f0eed8c33720645c59081ba79263c88fad83f1e162b038e332c6 AS build
+FROM ghcr.io/dockhippie/golang:1.27-amd64@sha256:14eba9c3329aa1af3ff4136f8e0022fdc88ad9e6c907bfc1d50f127d55739e5b AS build
 
 RUN git clone -b main https://github.com/distribution/distribution.git /srv/app/src && \
   cd /srv/app/src && \
   GO111MODULE=on go install ./cmd/...
 
-FROM ghcr.io/dockhippie/alpine:latest-amd64@sha256:ae5e918144da2ff6209864015117359fcfdabbe7e20d1cfa6b5cadf7c05ce24b
+FROM ghcr.io/dockhippie/alpine:latest-amd64@sha256:8dfbd2a626ccdb8e6d77d2cd848948b154a3001d03fd171acae32d496fe1b519
 
 VOLUME ["/var/lib/registry"]
 EXPOSE 5000
